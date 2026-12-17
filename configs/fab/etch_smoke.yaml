@@ -1,0 +1,13 @@
+chambers: [ETCH01-A, ETCH01-B, ETCH02-A, ETCH02-B]
+gauges: [METRO01, METRO02]
+lots: 24
+lot_size: 25
+lot_interval_s: 1800
+target_depth_nm: 100.0   # endpoint clears the target layer
+nominal_rate_nm_s: 2.0   # calibrated center rate at recipe setpoints
+etch_cap_s: 60.0        # upper bound on plasma-on main phase
+rate_noise: 0.002      # relative wafer-to-wafer etch variation
+gauge_noise_nm: 0.85   # per-wafer repeatability of reported mean depth
+baseline_points: 500
+report_delay_s: 150
+repeat_delay_s: 90

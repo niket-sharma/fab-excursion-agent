@@ -1,0 +1,33 @@
+{
+  "duration": {
+    "decision": "process_excursion",
+    "fault": "chamber_seasoning_drift",
+    "confidence": 0.84,
+    "statement": "{target} needed a longer main phase than peer chambers and still reached endpoint.",
+    "actions": [["REQUEST_PM", "Review the chamber's seasoning and maintenance history."]]
+  },
+  "timeout": {
+    "decision": "process_excursion",
+    "fault": "chamber_seasoning_drift",
+    "confidence": 0.88,
+    "statement": "{target} reached the recipe time cap without clearance after earlier longer main phases.",
+    "actions": [
+      ["CHAMBER_HOLD", "Contain material pending a depth check after the endpoint timeout."],
+      ["REQUEST_PM", "Inspect the chamber for a process-rate shift."]
+    ]
+  },
+  "gauge": {
+    "decision": "instrument_fault",
+    "fault": "metrology_drift",
+    "confidence": 0.84,
+    "statement": "Released paired measurements disagree by gauge across multiple chambers, implicating {target}.",
+    "actions": [["REQUEST_CALIBRATION", "Check the implicated gauge against the reference standard."]]
+  },
+  "clean": {
+    "decision": "clean",
+    "fault": "none",
+    "confidence": 0.70,
+    "statement": "Published gauge comparisons and endpoint traces did not corroborate the isolated chart flag.",
+    "actions": [["NO_ACTION", "Continue monitoring the chart for a repeated signal."]]
+  }
+}

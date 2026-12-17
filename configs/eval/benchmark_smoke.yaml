@@ -1,0 +1,27 @@
+cases:
+  - name: compensated
+    seed: 42
+    kind: seasoning
+    entity: ETCH01-A
+    onset_lot: 5
+    magnitude: 0.12
+    trigger: duration
+  - name: limited
+    seed: 42
+    kind: seasoning
+    entity: ETCH01-A
+    onset_lot: 5
+    magnitude: 0.29
+    trigger: timeout
+  - name: gauge
+    seed: 42
+    kind: gauge
+    entity: METRO02
+    onset_lot: 5
+    magnitude: 4.5
+    trigger: etch_depth_nm
+  - name: clean
+    seed: 3
+    kind: clean
+    onset_lot: 5
+    trigger: etch_depth_nm

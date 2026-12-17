@@ -1,0 +1,39 @@
+[project]
+name = "fab-excursion-agent"
+version = "0.1.0"
+description = "Alarm-time investigation of synthetic semiconductor process excursions"
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb>=1.2,<2",
+    "langgraph>=1,<2",
+    "langgraph-checkpoint-sqlite>=3,<4",
+    "numpy>=2,<2.4",
+    "pydantic>=2.10,<3",
+    "pytz>=2025",
+    "pyyaml>=6,<7",
+    "typer>=0.15,<1",
+]
+
+[project.scripts]
+fabx = "fabx.cli:app"
+
+[dependency-groups]
+dev = ["mypy>=1.15,<2", "pytest>=8,<10", "ruff>=0.11,<1", "types-pyyaml>=6,<7"]
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fabx"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
