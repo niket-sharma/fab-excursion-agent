@@ -17,6 +17,20 @@ dependencies = [
 [project.scripts]
 fabx = "fabx.cli:app"
 
+[project.optional-dependencies]
+mcp = ["mcp>=1.10,<2"]
+provider = ["litellm>=1.80,<2"]
+tracing = ["opentelemetry-exporter-otlp-proto-http>=1.32,<2"]
+api = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "httpx>=0.28,<1"]
+ui = ["streamlit>=1.42,<2", "httpx>=0.28,<1"]
+analytics = [
+    "ruptures>=1.1,<2",
+    "scikit-learn>=1.5,<2",
+]
+tracking = [
+    "mlflow-skinny>=3.3,<4",
+]
+
 [dependency-groups]
 dev = ["mypy>=1.15,<2", "pytest>=8,<10", "ruff>=0.11,<1", "types-pyyaml>=6,<7"]
 
@@ -37,3 +51,11 @@ strict = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[[tool.mypy.overrides]]
+module = ["mcp.*", "fastapi.*", "streamlit.*", "litellm.*", "opentelemetry.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["ruptures.*", "sklearn.*", "scipy.*", "mlflow.*", "joblib.*"]
+ignore_missing_imports = true

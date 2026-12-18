@@ -12,3 +12,4 @@ jobs:
       - run: uv sync --locked --python 3.11
       - run: sudo apt-get update && sudo apt-get install -y bubblewrap
       - run: make lint test eval-smoke
+      - run: make check-integrations

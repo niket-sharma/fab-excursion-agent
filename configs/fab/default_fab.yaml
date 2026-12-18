@@ -1,0 +1,69 @@
+version: 1
+route:
+  - {name: Oxidation, kind: ANNEAL, recipe: OXIDE, seconds: 90, chambers: [ANNEAL01-A, ANNEAL02-A]}
+  - {name: Lithography, kind: LITHO, recipe: GATE-CD, seconds: 32, chambers: [LITHO01-A, LITHO02-A]}
+  - name: Gate etch
+    kind: ETCH
+    recipe: GATE
+    seconds: 60  # Maximum etch time after ignition, seconds
+    chambers: [ETCH01-A, ETCH01-B, ETCH02-A, ETCH02-B, ETCH03-A, ETCH03-B]
+    channels: [rf_fwd_w, rf_refl_w, pressure_mtorr, oes_endpoint_au]
+  - name: ILD deposition
+    kind: CVD
+    recipe: ILD
+    seconds: 75
+    chambers: [CVD01-A, CVD01-B, CVD02-A, CVD02-B]
+    channels: [heater_temp_k, precursor_flow, particle_count]
+  - name: ILD CMP
+    kind: CMP
+    recipe: POLISH
+    seconds: 55
+    chambers: [CMP01-A, CMP02-A]
+    channels: [down_force_n, platen_rpm, motor_current_a]
+  - {name: Implant, kind: IMPLANT, recipe: WELL, seconds: 38, chambers: [IMPLANT01-A]}
+  - {name: Anneal, kind: ANNEAL, recipe: ACTIVATE, seconds: 80, chambers: [ANNEAL01-A, ANNEAL02-A]}
+  - {name: Final metrology, kind: METRO, recipe: FINAL, seconds: 24, chambers: [METRO01-A, METRO02-A]}
+gauges: [METRO01, METRO02]
+days: 30
+lots_per_day: 10
+wafers_per_lot: 25
+clean_days: 5
+baseline_points: 500
+queue_s: 2  # Mean dispatch delay
+gauge_delay_s: 120
+repeat_delay_s: 90
+sort_delay_s: 14400
+sample_interval_s: 1
+clean_rf_hours: 2  # RF exposure between cleans
+pm_days: 7
+replacement_days: 21
+etch_target_nm: 100
+etch_rate_nm_s: 2  # Nominal center etch rate
+cd_nm: 45  # Printed gate CD
+cvd_thickness_nm: 240  # Nominal deposited thickness at recipe temperature
+cvd_activation_k: 2400  # Effective activation energy divided by the gas constant
+cvd_temperature_k: 660
+cmp_removal_nm: 95  # Nominal Preston removal over one polish
+process_noise: 0.003  # Relative one-sigma wafer variation
+defect_density: 0.025  # Defects per unit die area
+die_area: 1
+clustering: 2  # Negative-binomial clustering parameter
+dies: 400
+process:
+  etch_rf_w: 500  # Nominal forward RF power
+  etch_reflected_w: 4  # Nominal reflected power
+  etch_pressure_mtorr: 25  # Nominal chamber pressure
+  etch_rf_exponent: 0.55  # Empirical rate response to relative forward power
+  etch_edge_wear_nm: 0.25  # Nominal edge shift at the end of a wear cycle
+  optical_flatline_au: 0.75  # Instrument output under the flatline fault
+  temperature_noise_divisor: 4  # Thermal regulation attenuates process noise
+  cmp_min_removal_fraction: 0.55  # Model floor for the worn pad coefficient
+  cmp_pad_wear_fraction: 0.015  # Nominal fractional Preston coefficient loss per wear cycle
+  cmp_force_n: 320
+  cmp_platen_rpm: 90
+  cmp_current_a: 8  # Nominal motor load
+  yield_cd_spec_nm: 2
+  yield_depth_spec_nm: 3
+  yield_edge_spec_nm: 4
+  yield_cmp_spec_nm: 12
+  yield_parametric_scale: 0.16  # Sensitivity of parametric die yield to normalized residuals

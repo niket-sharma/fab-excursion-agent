@@ -23,6 +23,10 @@ FILTERS = {
     "metrology": "SELECT * FROM private_run.metrology WHERE available_at <= ?",
     "spc_charts": "SELECT * FROM private_run.spc_charts",
     "spc_points": "SELECT * FROM private_run.spc_points WHERE point_time <= ?",
+    "route_steps": "SELECT * FROM private_run.route_steps",
+    "maintenance_events": "SELECT * FROM private_run.maintenance_events WHERE available_at <= ?",
+    "wafer_yield": "SELECT * FROM private_run.wafer_yield WHERE available_at <= ?",
+    "signal_points": "SELECT * FROM private_run.signal_points WHERE available_at <= ?",
     "alarms": "SELECT * FROM private_run.alarms WHERE alarm_time <= ?",
 }
 

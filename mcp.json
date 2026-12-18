@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "fab-excursion": {
+      "command": "uv",
+      "args": ["run", "--locked", "--extra", "mcp", "fabx", "mcp", "serve"],
+      "env": {
+        "FABX_CASE_DIR": "/absolute/path/to/data/cases/case-REPLACE",
+        "FABX_MCP_OUTPUT": "/absolute/path/to/data/investigations/unique-mcp-session",
+        "FABX_KNOWLEDGE_INDEX": "/absolute/path/to/data/index/knowledge.json"
+      }
+    }
+  }
+}

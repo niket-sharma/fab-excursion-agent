@@ -15,6 +15,7 @@ class Triage:
     alarm: EvidenceRecord
     trend: EvidenceRecord
     gauges: EvidenceRecord
+    additional: tuple[EvidenceRecord, ...] = ()
 
 
 def gather(tools: CaseTools) -> Triage:

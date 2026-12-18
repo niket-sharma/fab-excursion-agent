@@ -1,0 +1,30 @@
+- {query: optical emission layer clearance, gold: [plasma-etch]}
+- {query: gradual endpoint timing seasoning compensation, gold: [plasma-etch]}
+- {query: reflected RF and worn focus ring, gold: [plasma-etch]}
+- {query: optical flatline normal timing, gold: [plasma-etch, archived-optical-path]}
+- {query: optical signal-chain saturation, gold: [archived-optical-path]}
+- {query: thin films normal indicated precursor flow, gold: [chemical-vapor-deposition]}
+- {query: temperature and delivered precursor thickness, gold: [chemical-vapor-deposition]}
+- {query: mass flow controller independent calibration, gold: [chemical-vapor-deposition]}
+- {query: particle defects stable film thickness, gold: [chemical-vapor-deposition, archived-defect-bin]}
+- {query: loose residue after clean pilot deposition, gold: [archived-defect-bin]}
+- {query: post polish pad glazing motor current, gold: [chemical-mechanical-polish]}
+- {query: Preston coefficient and platen velocity, gold: [chemical-mechanical-polish]}
+- {query: incoming film changes final thickness, gold: [chemical-mechanical-polish]}
+- {query: pad conditioning records and downforce, gold: [chemical-mechanical-polish]}
+- {query: cross gauge on same wafer with matched chambers, gold: [metrology, gauge-calibration]}
+- {query: chamber and gauge assignments confounded, gold: [metrology]}
+- {query: independent gauges reference material offset, gold: [gauge-calibration]}
+- {query: retain first and repeat availability times, gold: [gauge-calibration]}
+- {query: isolated Western Electric limit violation, gold: [metrology]}
+- {query: independent measurements for isolated chart signal, gold: [metrology]}
+- {query: RF recipe effective time revision all chambers, gold: [etch-failure-modes]}
+- {query: equipment mismatch after preventive maintenance requalification, gold: [etch-failure-modes, hold-and-requalification]}
+- {query: severity endpoint timeout shallow depth containment, gold: [etch-failure-modes]}
+- {query: suspected exposure separate confirmed failures, gold: [hold-and-requalification]}
+- {query: downstream published route history human review, gold: [hold-and-requalification]}
+- {query: qualification measurements before equipment release, gold: [hold-and-requalification]}
+- {query: process shifts versus particle defect bins, gold: [deposition-polish-failure-modes, chemical-vapor-deposition]}
+- {query: deposition delivery thin film without particles, gold: [deposition-polish-failure-modes]}
+- {query: matched pre and post polish comparison, gold: [deposition-polish-failure-modes, chemical-mechanical-polish]}
+- {query: kestrel pilot optics recovered trace, gold: [archived-optical-path]}

@@ -1,0 +1,43 @@
+version: 1
+split: held-out
+cases:
+  - {name: chamber_seasoning_drift__01, seed: 42100, kind: chamber_seasoning_drift, entity: ETCH01-A, onset_day: 5.10, magnitude: 0.15, trigger: duration, difficulty: easy, days: 8}
+  - {name: chamber_seasoning_drift__02, seed: 42101, kind: chamber_seasoning_drift, entity: ETCH02-B, onset_day: 5.24, magnitude: 0.31, trigger: timeout, difficulty: medium, days: 8}
+  - {name: chamber_seasoning_drift__03, seed: 42102, kind: chamber_seasoning_drift, entity: ETCH03-A, onset_day: 5.38, magnitude: 0.13, trigger: duration, difficulty: medium, days: 8}
+  - {name: chamber_seasoning_drift__04, seed: 42103, kind: chamber_seasoning_drift, entity: ETCH01-B, onset_day: 5.52, magnitude: 0.29, trigger: timeout, difficulty: hard, days: 8}
+  - {name: focus_ring_wear__01, seed: 42110, kind: focus_ring_wear, entity: ETCH02-A, onset_day: 5.10, magnitude: 3.1, trigger: edge_delta_nm, difficulty: easy, days: 8}
+  - {name: focus_ring_wear__02, seed: 42111, kind: focus_ring_wear, entity: ETCH03-B, onset_day: 5.24, magnitude: 2.4, trigger: edge_delta_nm, difficulty: medium, days: 8}
+  - {name: focus_ring_wear__03, seed: 42112, kind: focus_ring_wear, entity: ETCH01-B, onset_day: 5.38, magnitude: 2.8, trigger: edge_delta_nm, difficulty: medium, days: 8}
+  - {name: focus_ring_wear__04, seed: 42113, kind: focus_ring_wear, entity: ETCH02-B, onset_day: 5.52, magnitude: 1.9, trigger: edge_delta_nm, difficulty: hard, days: 8}
+  - {name: mfc_drift__01, seed: 42120, kind: mfc_drift, entity: CVD01-A, onset_day: 5.10, magnitude: 0.1, trigger: film_thickness_nm, difficulty: easy, days: 8}
+  - {name: mfc_drift__02, seed: 42121, kind: mfc_drift, entity: CVD02-B, onset_day: 5.24, magnitude: 0.09, trigger: film_thickness_nm, difficulty: medium, days: 8}
+  - {name: mfc_drift__03, seed: 42122, kind: mfc_drift, entity: CVD02-A, onset_day: 5.38, magnitude: 0.08, trigger: film_thickness_nm, difficulty: medium, days: 8}
+  - {name: mfc_drift__04, seed: 42123, kind: mfc_drift, entity: CVD01-B, onset_day: 5.52, magnitude: 0.065, trigger: film_thickness_nm, difficulty: hard, days: 8}
+  - {name: recipe_change_error__01, seed: 42130, kind: recipe_change_error, entity: GATE, onset_day: 5.10, magnitude: 0.28, trigger: rf_power, difficulty: easy, days: 8}
+  - {name: recipe_change_error__02, seed: 42131, kind: recipe_change_error, entity: GATE, onset_day: 5.24, magnitude: 0.3, trigger: rf_power, difficulty: medium, days: 8}
+  - {name: recipe_change_error__03, seed: 42132, kind: recipe_change_error, entity: GATE, onset_day: 5.38, magnitude: 0.32, trigger: rf_power, difficulty: medium, days: 8}
+  - {name: recipe_change_error__04, seed: 42133, kind: recipe_change_error, entity: GATE, onset_day: 5.52, magnitude: 0.35, trigger: rf_power, difficulty: hard, days: 8}
+  - {name: post_pm_chamber_mismatch__01, seed: 42140, kind: post_pm_chamber_mismatch, entity: ETCH01-B, onset_day: 5.10, magnitude: 0.24, trigger: timeout, difficulty: easy, days: 8}
+  - {name: post_pm_chamber_mismatch__02, seed: 42141, kind: post_pm_chamber_mismatch, entity: ETCH03-A, onset_day: 5.24, magnitude: 0.28, trigger: timeout, difficulty: medium, days: 8}
+  - {name: post_pm_chamber_mismatch__03, seed: 42142, kind: post_pm_chamber_mismatch, entity: ETCH02-A, onset_day: 5.38, magnitude: 0.29, trigger: timeout, difficulty: medium, days: 8}
+  - {name: post_pm_chamber_mismatch__04, seed: 42143, kind: post_pm_chamber_mismatch, entity: ETCH03-B, onset_day: 5.52, magnitude: 0.23, trigger: timeout, difficulty: hard, days: 8}
+  - {name: particle_contamination__01, seed: 42150, kind: particle_contamination, entity: CVD01-B, onset_day: 5.10, magnitude: 4.5, trigger: yield, difficulty: easy, days: 8}
+  - {name: particle_contamination__02, seed: 42151, kind: particle_contamination, entity: CVD02-A, onset_day: 5.24, magnitude: 4, trigger: yield, difficulty: medium, days: 8}
+  - {name: particle_contamination__03, seed: 42152, kind: particle_contamination, entity: CVD02-B, onset_day: 5.38, magnitude: 3.5, trigger: yield, difficulty: medium, days: 8}
+  - {name: particle_contamination__04, seed: 42153, kind: particle_contamination, entity: CVD01-A, onset_day: 5.52, magnitude: 3, trigger: yield, difficulty: hard, days: 8}
+  - {name: pad_glazing__01, seed: 42160, kind: pad_glazing, entity: CMP01-A, onset_day: 5.10, magnitude: 0.2, trigger: removal_nm, difficulty: easy, days: 8}
+  - {name: pad_glazing__02, seed: 42161, kind: pad_glazing, entity: CMP02-A, onset_day: 5.24, magnitude: 0.18, trigger: removal_nm, difficulty: medium, days: 8}
+  - {name: pad_glazing__03, seed: 42162, kind: pad_glazing, entity: CMP01-A, onset_day: 5.38, magnitude: 0.16, trigger: removal_nm, difficulty: medium, days: 8}
+  - {name: pad_glazing__04, seed: 42163, kind: pad_glazing, entity: CMP02-A, onset_day: 5.52, magnitude: 0.135, trigger: removal_nm, difficulty: hard, days: 8}
+  - {name: metrology_drift__01, seed: 42170, kind: metrology_drift, entity: METRO01, onset_day: 5.10, magnitude: 4.5, trigger: etch_depth_nm, difficulty: easy, days: 8}
+  - {name: metrology_drift__02, seed: 42171, kind: metrology_drift, entity: METRO02, onset_day: 5.24, magnitude: 4, trigger: etch_depth_nm, difficulty: medium, days: 8}
+  - {name: metrology_drift__03, seed: 42172, kind: metrology_drift, entity: METRO01, onset_day: 5.38, magnitude: 3.5, trigger: etch_depth_nm, difficulty: medium, days: 8}
+  - {name: metrology_drift__04, seed: 42173, kind: metrology_drift, entity: METRO02, onset_day: 5.52, magnitude: 3, trigger: etch_depth_nm, difficulty: hard, days: 8}
+  - {name: sensor_fault__01, seed: 42180, kind: sensor_fault, entity: ETCH02-B, onset_day: 5.10, magnitude: 1, trigger: optical_flatline, difficulty: easy, days: 8}
+  - {name: sensor_fault__02, seed: 42181, kind: sensor_fault, entity: ETCH01-A, onset_day: 5.24, magnitude: 1, trigger: optical_flatline, difficulty: medium, days: 8}
+  - {name: sensor_fault__03, seed: 42182, kind: sensor_fault, entity: ETCH03-A, onset_day: 5.38, magnitude: 1, trigger: optical_flatline, difficulty: medium, days: 8}
+  - {name: sensor_fault__04, seed: 42183, kind: sensor_fault, entity: ETCH01-B, onset_day: 5.52, magnitude: 1, trigger: optical_flatline, difficulty: hard, days: 8}
+  - {name: none__01, seed: 42190, kind: none, entity: null, onset_day: 5.10, magnitude: 0, trigger: etch_depth_nm, difficulty: easy, days: 8}
+  - {name: none__02, seed: 42191, kind: none, entity: null, onset_day: 5.24, magnitude: 0, trigger: etch_depth_nm, difficulty: medium, days: 8}
+  - {name: none__03, seed: 42192, kind: none, entity: null, onset_day: 5.38, magnitude: 0, trigger: etch_depth_nm, difficulty: medium, days: 8}
+  - {name: none__04, seed: 42193, kind: none, entity: null, onset_day: 5.52, magnitude: 0, trigger: etch_depth_nm, difficulty: hard, days: 8}

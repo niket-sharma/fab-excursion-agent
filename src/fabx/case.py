@@ -4,7 +4,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 CaseId = Annotated[str, StringConstraints(pattern=r"^case-[a-f0-9]{20}$")]
 
@@ -16,6 +16,9 @@ class CaseInfo(BaseModel):
     case_id: CaseId
     alarm_id: str
     as_of: datetime
+    profile: str = "etch_smoke"
+    baseline_end: datetime | None = None
+    capabilities: list[str] = Field(default_factory=list)
 
 
 def read_case(path: Path) -> CaseInfo:

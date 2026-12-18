@@ -9,6 +9,8 @@ from uuid import uuid4
 
 from pydantic import BaseModel
 
+from fabx.telemetry import record_event
+
 
 class EvidenceRecord(BaseModel):
     """Grounding metadata and the exact bounded result."""
@@ -39,6 +41,7 @@ class EvidenceLog:
         rows: list[dict[str, Any]],
         *,
         truncated: bool,
+        elapsed: float = 0,
     ) -> EvidenceRecord:
         """Persist an immutable representation of the result."""
         payload = json.dumps(rows, sort_keys=True, default=str, allow_nan=False)
@@ -54,6 +57,15 @@ class EvidenceLog:
         )
         with self.path.open("a") as f:
             f.write(item.model_dump_json() + "\n")
+        record_event(
+            self.path.parent,
+            self.investigation_id,
+            "tool",
+            elapsed,
+            tool=tool,
+            evidence_id=item.evidence_id,
+            truncated=truncated,
+        )
         return item
 
     def read(self) -> dict[str, EvidenceRecord]:

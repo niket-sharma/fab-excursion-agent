@@ -5,6 +5,7 @@ from datetime import datetime
 from pathlib import Path
 
 from fabx.agent.schemas import AffectedScope, BudgetUsed, Claim, Findings, RootCauseReport
+from fabx.baselines.expanded import gather_expanded, interpret_expanded, verify_expanded
 from fabx.baselines.scripted import gather, interpret
 from fabx.case import read_case
 from fabx.tools.evidence import EvidenceLog
@@ -18,11 +19,65 @@ def assemble_report(
     *,
     model_calls: int = 0,
     derive_scope: bool = True,
+    input_tokens: int = 0,
+    output_tokens: int = 0,
+    allow_uncited_hypotheses: bool = False,
 ) -> RootCauseReport:
     """Use published history to bound exposure and validate citations."""
     scope = AffectedScope()
     claims = list(findings.claims)
-    if derive_scope and findings.decision == "process_excursion":
+    if (
+        derive_scope
+        and findings.decision == "process_excursion"
+        and tools.case.profile == "expanded"
+    ):
+        target = findings.hypotheses[0].entity_id
+        assert target is not None
+        fault = findings.hypotheses[0].fault_type
+        metric, direction = {
+            "chamber_seasoning_drift": ("endpoint_s", 1),
+            "post_pm_chamber_mismatch": ("endpoint_s", 1),
+            "recipe_change_error": ("rf_forward_w", -1),
+            "focus_ring_wear": ("reflected_rf_w", 1),
+            "mfc_drift": ("film_thickness_nm", -1),
+            "pad_glazing": ("motor_current_a", -1),
+            "particle_contamination": ("particle_count", 1),
+        }.get(fault, ("endpoint_s", 1))
+        signals = tools.signal_history(target, metric)
+        # Walk back through the most recent shifted lots. The last normal lot
+        # bounds the onset without treating the entire lookback as exposed.
+        candidates = []
+        last_normal = None
+        for row in signals.result:
+            if direction * row["z"] < 2:
+                last_normal = datetime.fromisoformat(row["last_sample"])
+                break
+            # Include the whole first shifted lot rather than only the sampled wafer.
+            candidates.append(datetime.fromisoformat(row["first_start"]))
+        if candidates:
+            since = min(candidates)
+            if last_normal is not None:
+                since = max(since, last_normal)
+            history = tools.exposure_history(target, since)
+            scope = AffectedScope(
+                chamber_ids=sorted({row["chamber_id"] for row in history.result}),
+                onset_estimate=since,
+                lot_ids=sorted({row["lot_id"] for row in history.result}),
+                exposed_wafer_ids=sorted({row["wafer_id"] for row in history.result}),
+                confirmed_failure_ids=sorted(
+                    {row["wafer_id"] for row in history.result if row["measured_failure"]}
+                ),
+                downstream_wip_ids=sorted(
+                    {row["wafer_id"] for row in history.result if row["downstream"]}
+                ),
+            )
+            claims.append(
+                Claim(
+                    statement=f"Published history bounds potential exposure on {target} since {since.isoformat()}.",
+                    evidence_ids=[signals.evidence_id, history.evidence_id],
+                )
+            )
+    elif derive_scope and findings.decision == "process_excursion":
         target = findings.hypotheses[0].entity_id
         trend = tools.chamber_trend()
         peers = [r["duration_s"] for r in trend.result if r["chamber_id"] != target]
@@ -66,9 +121,16 @@ def assemble_report(
         timeline=[f"{tools.case.as_of.isoformat()} · {tools.case.alarm_id} published"],
         affected_scope=scope,
         budget_used=BudgetUsed(
-            tool_calls=tools.calls, model_calls=model_calls, wall_s=time.monotonic() - start
+            tool_calls=tools.calls,
+            model_calls=model_calls,
+            wall_s=time.monotonic() - start,
+            tokens=input_tokens + output_tokens,
         ),
     )
+    if not allow_uncited_hypotheses and any(
+        not item.evidence_ids for item in [*report.hypotheses, *report.claims]
+    ):
+        raise ValueError("Hypotheses and claims require same-investigation evidence")
     if report.citations() - tools.log.read().keys():
         raise ValueError("Report contains invalid or cross-investigation evidence")
     if report.proposed_actions or report.hypotheses:
@@ -77,8 +139,9 @@ def assemble_report(
             expected_type = {
                 "chamber_seasoning_drift": "CHAMBER",
                 "metrology_drift": "METRO",
+                "recipe_change_error": "RECIPE",
                 "none": None,
-            }[hypothesis.fault_type]
+            }.get(hypothesis.fault_type, "CHAMBER")
             actual_type = equipment.get(hypothesis.entity_id or "")
             if actual_type != expected_type or (expected_type is None and hypothesis.entity_id):
                 raise ValueError("Hypothesis names an incompatible entity")
@@ -106,7 +169,11 @@ def scripted(case_dir: Path, output: Path, investigation_id: str) -> RootCauseRe
     start = time.monotonic()
     case = read_case(case_dir)
     tools = CaseTools(case_dir, EvidenceLog(output, investigation_id, case.as_of))
-    findings = interpret(gather(tools))
+    if case.profile == "expanded":
+        triage = gather_expanded(tools)
+        findings = interpret_expanded(triage, verify_expanded(tools, triage))
+    else:
+        findings = interpret(gather(tools))
     report = assemble_report(tools, findings, start)
     (output / "report.json").write_text(report.model_dump_json(indent=2) + "\n")
     return report

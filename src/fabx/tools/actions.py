@@ -91,6 +91,14 @@ class ActionStore:
             ).fetchall()
         return [_read_action(row) for row in rows]
 
+    def get(self, action_id: str) -> Action | None:
+        """Read a proposal by its opaque identifier."""
+        with closing(self._open()) as db:
+            row = db.execute(
+                "SELECT * FROM pending_actions WHERE action_id = ?", [action_id]
+            ).fetchone()
+        return _read_action(row) if row is not None else None
+
     def decide(self, action_id: str, status: Decision, reviewer: str) -> Action:
         """Transition a pending proposal once and handle repeated requests."""
         with closing(self._open()) as db, db:

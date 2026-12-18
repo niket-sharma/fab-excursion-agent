@@ -7,16 +7,27 @@ from statistics import median
 from typing import Literal, Protocol
 
 from fabx.agent.schemas import Claim, Findings, Hypothesis, ProposedAction
+from fabx.baselines.expanded import ExpandedTriage, interpret_expanded
 from fabx.baselines.scripted import Triage, abstain
 from fabx.tools.evidence import EvidenceRecord
+
+
+@dataclass(frozen=True)
+class FollowUp:
+    """An additional allowlisted investigation query."""
+
+    kind: Literal["trace", "recipe", "spc", "signal", "cohorts"]
+    target: str
+    metric: str = ""
 
 
 @dataclass(frozen=True)
 class Check:
     """A discriminating query proposed after reading triage evidence."""
 
-    kind: Literal["chamber_depth", "gauge_depth"]
+    kind: Literal["chamber_depth", "gauge_depth", "process"]
     target: str
+    followups: tuple[FollowUp, ...] = ()
 
 
 class Model(Protocol):
@@ -35,12 +46,25 @@ class CassetteModel:
     def plan(self, triage: Triage) -> Check:
         """Choose a chamber or gauge cross-check from the alarm source."""
         alarm = triage.alarm.result[0]
+        if triage.trend.tool == "process_comparisons":
+            return Check("process", str(alarm["entity_id"]))
         if alarm["source"] == "FDC":
             return Check("chamber_depth", str(alarm["entity_id"]))
         return Check("gauge_depth", str(alarm["metro_tool_id"]))
 
     def synthesize(self, triage: Triage, check: Check, result: EvidenceRecord) -> Findings:
         """Pick the cassette matching observable conditions only."""
+        if check.kind == "process":
+            findings = interpret_expanded(ExpandedTriage(triage.alarm, triage.trend), result)
+            if findings.hypotheses:
+                for record in triage.additional:
+                    if record.tool == "search_docs" and record.result:
+                        hit = record.result[0]
+                        findings.claims.append(Claim(
+                            statement=f"Synthetic guidance — {hit['section']}: {hit['snippet']}",
+                            evidence_ids=[record.evidence_id],
+                        ))
+            return findings
         if not result.result:
             return abstain("Collect depth measurements to verify the alarm.")
         alarm = triage.alarm.result[0]

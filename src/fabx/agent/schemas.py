@@ -5,7 +5,8 @@ from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-FaultType = Literal["chamber_seasoning_drift", "metrology_drift", "none"]
+from fabx.sim.route_config import Fault as FaultType
+
 Decision = Literal["process_excursion", "instrument_fault", "clean", "insufficient_evidence"]
 ActionType = Literal[
     "TOOL_HOLD",
@@ -37,6 +38,7 @@ class Claim(Cited):
     """A statement and the tool records supporting it."""
 
     statement: str
+    evidence_ids: list[str] = Field(min_length=0)
 
 
 class Hypothesis(Cited):
@@ -47,6 +49,7 @@ class Hypothesis(Cited):
     entity_id: str | None
     confidence: float = Field(ge=0, le=1)
     mechanism: str
+    evidence_ids: list[str] = Field(min_length=0)
 
 
 class ProposedAction(Cited):
