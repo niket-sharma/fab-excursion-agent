@@ -2,9 +2,10 @@
 setup:
 	uv sync --locked
 
+# Strict mypy needs the typed decorators from the optional adapters.
 lint:
 	uv run --locked ruff check .
-	uv run --locked mypy src/
+	uv run --locked --extra mcp --extra api --extra ui mypy src/
 
 test:
 	uv run --locked pytest -q

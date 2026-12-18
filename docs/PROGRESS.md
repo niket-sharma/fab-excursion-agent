@@ -59,6 +59,7 @@ The single agent remains the default. Early alarms can precede adequate corrobor
 
 ## Verification and limits
 
+- The clean Python 3.11 CI sequence requires the MCP, API and UI extras for strict type checking. `make lint` installs those extras explicitly so mypy can resolve the adapter decorators. The analytics tests run with their optional dependencies in `make check-integrations`.
 - `make lint` and `make test` passed (22 tests with the optional integration dependencies installed). `make eval-smoke`, `make demo`, `make eval-full`, `make index`, MCP inspect and `make check-integrations` also passed.
 - The API review test exercises separate reviewer credentials, evidence and event access, invalid report versions, partial decisions and final status. Container image build, Compose configuration and the local non-root container API/Streamlit endpoints were verified. Streamlit AppTest completed an operator investigation, displayed the timeline and exercised approve and reject against the API. Model registration and evaluation logging were verified with a disposable local MLflow store. Trace drift reporting and clean-only model training produced local artifacts.
 - A two-case repeat check completed two scripted trials and four single-agent trials, with case-paired summary intervals.
